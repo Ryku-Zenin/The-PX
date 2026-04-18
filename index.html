@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHANTRIZ X | THE NEURAL ARCHIVE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@1,300;1,500;1,700&family=Montserrat:wght@100;300;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* PHANTRIZ X: THE NEURAL ARCHIVE 
+           V.4.0.0 // NOIR CRITICAL
+           CODE-BLOCK START: CSS ARCHITECTURE
+        */
+
+        :root {
+            --bg: #000000;
+            --surface-low: #080808;
+            --surface-mid: #111111;
+            --surface-high: #1a1a1a;
+            --accent: #ffffff;
+            --accent-dim: #333;
+            --danger: #ff003c;
+            --gold: #d4af37;
+            --font-main: 'Montserrat', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-bold: 'Syncopate', sans-serif;
+            --transition-slow: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.3s ease;
+        }
+
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--accent);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        /* CUSTOM CURSOR SYSTEM */
+        #cursor {
+            width: 8px; height: 8px; background: var(--accent);
+            position: fixed; pointer-events: none; z-index: 10000;
+            border-radius: 50%; transition: transform 0.1s;
+        }
+        #cursor-aura {
+            width: 40px; height: 40px; border: 1px solid var(--accent-dim);
+            position: fixed; pointer-events: none; z-index: 9999;
+            border-radius: 50%; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* NOISE & SCANLINES OVERLAY */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.04; pointer-events: none; z-index: 9998;
+        }
+        .scanlines {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 4px, 3px 100%; pointer-events: none; z-index: 9997;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 40px 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 5000; mix-blend-mode: difference;
+        }
+        .brand { font-family: var(--font-bold); font-weight: 700; font-size: 1.5rem; letter-spacing: -2px; }
+        .nav-items { display: flex; gap: 30px; }
+        .nav-link { 
+            text-decoration: none; color: var(--accent); font-size: 0.65rem; 
+            text-transform: uppercase; letter-spacing: 4px; font-weight: 700;
+            opacity: 0.5; transition: var(--transition-fast);
+        }
+        .nav-link:hover { opacity: 1; letter-spacing: 6px; }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .hero-title {
+            font-family: var(--font-bold); font-size: clamp(4rem, 18vw, 22rem);
+            line-height: 0.8; font-weight: 900; letter-spacing: -10px;
+            text-transform: uppercase; margin-bottom: 20px;
+            background: linear-gradient(180deg, #fff 0%, #333 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-sub {
+            font-family: var(--font-serif); font-style: italic; font-size: 2rem;
+            color: var(--accent-dim); opacity: 0; transform: translateY(20px);
+            animation: fadeIn 1.5s forwards 0.5s;
+        }
+
+        /* LORE SECTION: THE BLACK HOLE MYTHOS */
+        .lore-section { padding: 200px 10%; background: var(--bg); }
+        .lore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+        .lore-header { 
+            font-family: var(--font-bold); font-size: 4rem; grid-column: span 2;
+            margin-bottom: 50px; border-bottom: 1px solid var(--accent-dim); padding-bottom: 20px;
+        }
+        .lore-content h3 { 
+            font-family: var(--font-bold); font-size: 0.8rem; letter-spacing: 10px; 
+            color: var(--danger); margin-bottom: 30px; text-transform: uppercase;
+        }
+        .lore-content h2 { font-family: var(--font-serif); font-size: 5rem; line-height: 1; margin-bottom: 40px; }
+        .lore-text { font-size: 1.2rem; line-height: 1.8; color: #888; font-weight: 300; margin-bottom: 30px; text-align: justify; }
+        .lore-text span { color: var(--accent); font-weight: 700; }
+
+        /* TERMINAL INTERACTIVE */
+        .terminal-box {
+            grid-column: span 2; background: var(--surface-low); border: 1px solid var(--accent-dim);
+            padding: 40px; margin-top: 50px; font-family: var(--font-mono); font-size: 0.9rem;
+            color: #00ff41; position: relative; overflow: hidden;
+        }
+        .terminal-header { 
+            position: absolute; top: 0; left: 0; width: 100%; background: var(--accent-dim);
+            padding: 5px 20px; color: #000; font-size: 0.7rem; font-weight: 700;
+        }
+
+        /* TRAINING & ARSENAL SECTION */
+        .training-section { padding: 200px 10%; background: var(--surface-low); }
+        .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 80px; }
+        .tier-card {
+            background: var(--surface-mid); border: 1px solid var(--border);
+            padding: 50px 30px; transition: var(--transition-slow); position: relative;
+            overflow: hidden;
+        }
+        .tier-card:hover { transform: translateY(-20px); background: var(--accent); color: #000; }
+        .tier-num { font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 20px; display: block; }
+        .tier-title { font-family: var(--font-bold); font-size: 1.5rem; margin-bottom: 20px; }
+        .tier-desc { font-size: 0.9rem; opacity: 0.7; }
+
+        /* CHARACTER TECH DATABASE */
+        .arsenal-section { padding: 100px 10%; }
+        .arsenal-row {
+            display: grid; grid-template-columns: 300px 1fr; border-bottom: 1px solid var(--accent-dim);
+            padding: 60px 0; transition: var(--transition-slow);
+        }
+        .arsenal-row:hover { padding-left: 50px; border-color: var(--accent); }
+        .char-name { font-family: var(--font-bold); font-size: 2.5rem; text-transform: uppercase; }
+        .tech-list { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .tech-item h4 { font-family: var(--font-mono); font-size: 0.8rem; color: var(--danger); margin-bottom: 10px; }
+        .tech-item p { font-size: 1rem; font-weight: 300; line-height: 1.5; color: #aaa; }
+
+        /* HIERARCHY TABLE */
+        .rank-section { padding: 200px 10%; }
+        .rank-table { width: 100%; border-collapse: collapse; }
+        .rank-table tr { border-bottom: 1px solid var(--accent-dim); transition: var(--transition-fast); }
+        .rank-table tr:hover { background: var(--surface-high); }
+        .rank-table td { padding: 40px 20px; font-size: 1.2rem; }
+        .rank-icon { font-size: 2rem; width: 100px; }
+        .rank-label { font-family: var(--font-bold); font-size: 1.5rem; }
+        .rank-req { font-family: var(--font-mono); font-size: 0.8rem; color: #555; text-align: right; }
+
+        /* JOIN SECTION */
+        .join-section {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; background: #000;
+        }
+        .join-btn {
+            padding: 40px 100px; border: 1px solid var(--accent); color: var(--accent);
+            text-decoration: none; font-family: var(--font-bold); font-size: 2rem;
+            text-transform: uppercase; transition: var(--transition-slow); position: relative;
+        }
+        .join-btn:hover { background: var(--accent); color: #000; letter-spacing: 15px; }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        
+        /* FOOTER */
+        footer {
+            padding: 100px 10%; border-top: 1px solid var(--accent-dim);
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: var(--font-mono); font-size: 0.7rem; color: #444;
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 1024px) {
+            .lore-grid { grid-template-columns: 1fr; }
+            .lore-header { font-size: 2.5rem; }
+            .card-grid { grid-template-columns: 1fr 1fr; }
+            .arsenal-row { grid-template-columns: 1fr; gap: 30px; }
+            .nav-items { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <div class="scanlines"></div>
+    <div id="cursor"></div>
+    <div id="cursor-aura"></div>
+
+    <nav>
+        <div class="brand">PHANTRIZ X</div>
+        <div class="nav-items">
+            <a href="#lore" class="nav-link">Mythos</a>
+            <a href="#train" class="nav-link">Doctrine</a>
+            <a href="#arsenal" class="nav-link">Combat</a>
+            <a href="#ranks" class="nav-link">Hierarchy</a>
+            <a href="#join" class="nav-link">Access</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="hero-title">BEYOND<br>THE VOID</h1>
+        <p class="hero-sub">Founded in the silence of the 2025 Blackout.</p>
+    </section>
+
+    <section id="lore" class="lore-section">
+        <div class="lore-grid">
+            <h2 class="lore-header">The Founding Protocol</h2>
+            
+            <div class="lore-content">
+                <h3>Subject // 001</h3>
+                <h2>PX_JAY</h2>
+                <p class="lore-text">
+                    They call him <span>The Temporal Wraith.</span> In the winter of 2025, during a global game engine fracture, most players were disconnected. Jay wasn't. He found himself in a "Null-Space" server where the laws of physics and frame-data were suspended. Instead of leaving, he spent 72 hours mastering <span>Instantaneous Correction</span>—the ability to hit an opponent before the server even registers the input.
+                </p>
+                <p class="lore-text">
+                    He didn't return as a player; he returned as a glitch in the system. Jay doesn't use combos; he uses <span>Erasure.</span> He founded Phantriz X not as a clan, but as a collective for those who realized that "The Strongest Battlegrounds" was just a playground for those who knew how to break it.
+                </p>
+            </div>
+
+            <div class="lore-content">
+                <h3>Subject // 002</h3>
+                <h2>K4BUTO</h2>
+                <p class="lore-text">
+                    If Jay is the sword that cuts through reality, <span>K4BUTO is the mind that calculates the angle.</span> A former high-frequency trading architect, Kabuto applied financial algorithms to combat. He realized that every player has a "Mental Hitbox"—a specific pattern of panic that triggers when they lose 40% HP.
+                </p>
+                <p class="lore-text">
+                    Kabuto developed the <span>Neural-Lock Doctrine.</span> He can win a fight without ever throwing a punch, simply by positioning himself in the "Blind Frame" of the opponent's camera. He joined Jay to turn raw mechanical power into a <span>Sovereign Warfare System.</span> He is the one who monitors every PX member, ensuring their heart rate stays below 60 BPM during clan wars.
+                </p>
+            </div>
+
+            <div class="terminal-box">
+                <div class="terminal-header">PX_CONSOLE_V.4.0 // ACCESS GRANTED</div>
+                <div id="terminal-text">
+                    > Initializing lore sequence...<br>
+                    > Root access obtained from founder PX_JAY.<br>
+                    > Database "The Void Incident" decrypted.<br>
+                    > "It wasn't a glitch. It was a choice. We saw the end of the game and we decided to stay."<br>
+                    > K4BUTO: "Fear is just data. We are the firewall."<br>
+                    > --------------------------------------------------<br>
+                    > PHANTRIZ X STATUS: DOMINANT.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="train" class="training-section">
+        <h2 class="lore-header" style="border:none;">The Doctrine</h2>
+        <div class="card-grid">
+            <div class="tier-card">
+                <span class="tier-num">PHASE_01</span>
+                <h4 class="tier-title">SYNAPTIC<br>RESET</h4>
+                <p class="tier-desc">Discarding casual habits. We strip your combat style down to zero and rebuild your M1 timing from the ground up.</p>
+            </div>
+            <div class="tier-card">
+                <span class="tier-num">PHASE_02</span>
+                <h4 class="tier-title">KINETIC<br>MAPPING</h4>
+                <p class="tier-desc">Mastering the geometry of the map. Using wall-pins and dash-cancels to turn the environment into a weapon.</p>
+            </div>
+            <div class="tier-card">
+                <span class="tier-num">PHASE_03</span>
+                <h4 class="tier-title">NEURAL<br>WARFARE</h4>
+                <p class="tier-desc">Advanced psychological conditioning. Baiting the opponent's evasive moves before the fight even starts.</p>
+            </div>
+            <div class="tier-card">
+                <span class="tier-num">PHASE_04</span>
+                <h4 class="tier-title">ABSOLUTE<br>EXECUTION</h4>
+                <p class="tier-desc">Elite Pro Tier. Perfect frame data knowledge. You represent the clan in the highest stakes wars.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="arsenal" class="arsenal-section">
+        <h2 class="lore-header">The Arsenal</h2>
+        
+        <div class="arsenal-row">
+            <div class="char-name">SAITAMA</div>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <h4>"GHOST_M1"</h4>
+                    <p>Executing a side-dash cancel at the exact millisecond of the 3rd M1 to bypass block frames entirely.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>"VOID_PUNCH"</h4>
+                    <p>Using the serious punch animation to mask a back-dash reset, catching runners mid-turn.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="arsenal-row">
+            <div class="char-name">GAROU</div>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <h4>"NEURAL_FEINT"</h4>
+                    <p>Triggering the counter-stance for 1 frame to force a block, then immediately grabbing.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>"WHIRLWIND_LOOP"</h4>
+                    <p>Linking the whirlwind kick into a map-bounce for an infinite airborne chain.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="arsenal-row">
+            <div class="char-name">GENOS</div>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <h4>"JET_BLITZ_V2"</h4>
+                    <p>Using boost-dashes to create a visual "after-image" effect, making your true hitbox invisible.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>"INCINERATION_LOCK"</h4>
+                    <p>Pinning an opponent against map assets to guarantee 100% damage on the blast.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="arsenal-row">
+            <div class="char-name">SONIC</div>
+            <div class="tech-list">
+                <div class="tech-item">
+                    <h4>"FLASH_STEP"</h4>
+                    <p>Frame-perfect teleportation behind the opponent during their ability start-up.</p>
+                </div>
+                <div class="tech-item">
+                    <h4>"SHURIKEN_MASK"</h4>
+                    <p>Using projectile spam to hide the audio cue of a heavy-hitting ultimate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ranks" class="rank-section">
+        <h2 class="lore-header">The Hierarchy</h2>
+        <table class="rank-table">
+            <tr>
+                <td class="rank-icon">👑</td>
+                <td class="rank-label">ELITE (GOKU)</td>
+                <td>Founder & High Command</td>
+                <td class="rank-req">RANK // 01</td>
+            </tr>
+            <tr>
+                <td class="rank-icon">💀</td>
+                <td class="rank-label">VETERAN (GRIM)</td>
+                <td>Tournament Tier Warriors</td>
+                <td class="rank-req">RANK // 02</td>
+            </tr>
+            <tr>
+                <td class="rank-icon">⚔️</td>
+                <td class="rank-label">WARRIOR (EREN)</td>
+                <td>Proven Combat Proficiency</td>
+                <td class="rank-req">RANK // 03</td>
+            </tr>
+            <tr>
+                <td class="rank-icon">⭐</td>
+                <td class="rank-label">RISING (K4BUT0)</td>
+                <td>Advanced Trainee</td>
+                <td class="rank-req">RANK // 04</td>
+            </tr>
+            <tr>
+                <td class="rank-icon">🌙</td>
+                <td class="rank-label">RECRUIT (MOON)</td>
+                <td>Initiation Phase</td>
+                <td class="rank-req">RANK // 05</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="join" class="join-section">
+        <h2 style="font-family: var(--font-bold); font-size: 5vw; margin-bottom: 50px;">ENTER THE ARCHIVE</h2>
+        <a href="https://discord.gg/MCs5xcPpm9" class="join-btn">JOIN DISCORD</a>
+    </section>
+
+    <footer>
+        <div>PHANTRIZ X SYNDICATE // THE NEURAL ARCHIVE</div>
+        <div>AUTHORIZED BY: PX_JAY & K4BUTO</div>
+        <div>EST. 2026 // NOIR SYSTEM V.4</div>
+    </footer>
+
+    <script>
+        /* PX_GOD_MODERN: INTERACTIVE ENGINE
+           CODE-BLOCK START: JAVASCRIPT LOGIC
+        */
+
+        // CUSTOM CURSOR LOGIC
+        const cursor = document.getElementById('cursor');
+        const aura = document.getElementById('cursor-aura');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            aura.style.left = (e.clientX - 16) + 'px';
+            aura.style.top = (e.clientY - 16) + 'px';
+        });
+
+        // HOVER EXPANSION
+        document.querySelectorAll('a, .tier-card, .arsenal-row').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                aura.style.width = '70px';
+                aura.style.height = '70px';
+                aura.style.left = (parseFloat(aura.style.left) - 15) + 'px';
+                aura.style.top = (parseFloat(aura.style.top) - 15) + 'px';
+                aura.style.background = 'rgba(255,255,255,0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                aura.style.width = '40px';
+                aura.style.height = '40px';
+                aura.style.background = 'transparent';
+            });
+        });
+
+        // TERMINAL TYPING EFFECT
+        const terminalText = document.getElementById('terminal-text');
+        const content = terminalText.innerHTML;
+        terminalText.innerHTML = "";
+        let i = 0;
+
+        function type() {
+            if (i < content.length) {
+                if(content.charAt(i) === '<') {
+                    // Skip HTML tags
+                    let end = content.indexOf('>', i);
+                    terminalText.innerHTML += content.substring(i, end + 1);
+                    i = end + 1;
+                } else {
+                    terminalText.innerHTML += content.charAt(i);
+                    i++;
+                }
+                setTimeout(type, 1);
+            }
+        }
+        
+        // Trigger typing when section is in view
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                type();
+                observer.disconnect();
+            }
+        });
+        observer.observe(document.querySelector('.terminal-box'));
+
+        // PARALLAX HERO EFFECT
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroTitle = document.querySelector('.hero-title');
+            heroTitle.style.transform = `translateY(${scrolled * 0.5}px)`;
+            heroTitle.style.opacity = 1 - (scrolled / 800);
+        });
+
+        // SMOOTH ANCHOR LINKS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
